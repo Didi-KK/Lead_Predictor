@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LeadPredictor</title>
+<meta name="claude:search" content="LeadPredictor is a sales funnel calculator. Enter campaign dates, revenue goal and average order value, then adjust response-rate sliders to see how many prospects, leads and customers are needed, with a monthly bar chart. Dark slate dashboard style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<div>
+ <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#6d7789"/><path d="M6 8h20l-7.5 8.5V25l-5-2.5v-6z" fill="#1a2234"/></svg><span><span style="color:#6d7789">Lead</span><b>Predictor</b></span></div>
+ <div class="side">
+  <div class="f"><label id="tLang" for="lang">Language</label>
+   <select class="ctl" id="lang"><option value="en">🇺🇸 English</option><option value="bg">🇧🇬 Български</option></select></div>
+  <div class="f"><label id="tCur" for="cur">Currency</label>
+   <select class="ctl" id="cur"><option value="$">$ US Dollar</option><option value="€">€ Euro</option><option value="лв">лв Bulgarian Lev</option><option value="£">£ Pound Sterling</option></select></div>
+  <div class="f"><label id="tStart" for="start">Campaign Start</label><input class="ctl" type="date" id="start" value="2026-05-08"></div>
+  <div class="f"><label id="tEnd" for="end">Campaign End</label><input class="ctl" type="date" id="end" value="2026-11-04"></div>
+  <div class="f"><label id="tRev" for="rev">Total Revenue</label><div class="cur"><span class="cs">$</span><input id="rev" type="number" min="0" value="10000"></div></div>
+  <div class="f"><label id="tAov" for="aov">Avg. Order Value</label><div class="cur"><span class="cs">$</span><input id="aov" type="number" min="1" value="1000"></div></div>
+ </div>
+</div>
+<div>
+ <div class="panel top" style="margin-top:0">
+  <div class="chartwrap">
+   <svg class="ch" id="chart" viewBox="310 55 480 350" role="img" aria-label="Monthly funnel chart"></svg>
+   <div class="tip" id="tip"></div>
+  </div>
+  <div class="cards">
+   <div class="card"><div class="h"><i><svg viewBox="0 0 16 16"><path d="M1 3h5l1.5 1.5H15V13H1z"/></svg></i><span id="tPros">Prospects</span><em id="pPros">100%</em></div><div class="n" id="nPros">125</div><div class="bar"><b id="bPros" style="width:100%"></b></div></div>
+   <div class="card l"><div class="h"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 3-4.5 6-4.5s6 1.500 6 4.500z"/></svg></i><span id="tLeads">Leads</span><em id="pLeads">20%</em></div><div class="n" id="nLeads">25</div><div class="bar"><b id="bLeads" style="width:20%"></b></div></div>
+   <div class="card c"><div class="h"><i><svg viewBox="0 0 16 16"><path d="M4 2h8v4a4 4 0 0 1-8 0zM7 10h2v2h3v2H4v-2h3z"/></svg></i><span id="tCust">Customers</span><em id="pCust">8%</em></div><div class="n" id="nCust">10</div><div class="bar"><b id="bCust" style="width:8%"></b></div></div>
+  </div>
+ </div>
+ <div class="panel sl">
+  <div class="row"><h4 id="tLrr">Lead Response Rate</h4><input type="range" id="lrr" min="1" max="100" step="1" value="40"><div class="v" id="vLrr">40.00%</div></div>
+  <div class="row"><h4 id="tPrr">Prospect Response Rate</h4><input type="range" id="prr" min="1" max="100" step="1" value="20"><div class="v" id="vPrr">20.00%</div></div>
+ </div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
