@@ -1,8 +1,10 @@
-[Български](README.bg.md) | **English**
+Languages: [English](README.md) | [Български](README.bg.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md)
 
 # LeadPredictor
 
 A sales funnel calculator. Enter your revenue goal, average order value and response rates, and it works out how many **prospects**, **leads** and **customers** you need. The result is also shown as a monthly chart.
+
+**Live demo:** [lead-predictor-didi.netlify.app](https://lead-predictor-didi.netlify.app)
 
 Plain HTML, CSS and JavaScript. No framework and nothing to install.
 
@@ -32,8 +34,8 @@ The percentages on the cards are relative to prospects (125 → 100%, 25 → 20%
 
 ## Chart
 
-- One bar per month of the campaign. The number of months is the difference between the start and end dates, rounded to a whole month, with a minimum of 1 and a maximum of 12 rows.
-- Values are cumulative and grow evenly to the totals. Month *m* of *n* is the total × *m* ÷ *n*.
+- The campaign duration is converted to months by dividing the elapsed days by 30.4375 and rounding to the nearest whole month, with a minimum of 1.
+- The chart displays up to 12 cumulative periods. Values grow evenly to the totals: period *m* of *n* is the total × *m* ÷ *n*, rounded to a whole person.
 - Bar colours: customers are the lightest, leads are darker, prospects are the darkest.
 - A tooltip appears on hover or touch.
 
@@ -44,10 +46,12 @@ The percentages on the cards are relative to prospects (125 → 100%, 25 → 20%
 | Total Revenue, Avg. Order Value | After leaving the field: click outside, Tab or Enter |
 | Campaign Start, Campaign End | Immediately |
 | Lead Response Rate, Prospect Response Rate (1–100%) | Immediately while dragging |
-| Language (English / Български) | Switches the labels |
+| Language (English, Bulgarian, German, Spanish, Russian) | Switches the labels using a visual SVG flag selector |
 | Currency (USD, EUR, BGN, GBP) | Changes the symbol in the fields |
 
 Currency is only a symbol in the fields and does not convert amounts.
+
+The language selector displays SVG flags for the United States (English), Bulgaria (Bulgarian), Germany (German), Spain (Spanish), and Russia (Russian).
 
 ## Responsive layout
 
@@ -64,11 +68,11 @@ Currency is only a symbol in the fields and does not convert amounts.
 - `render()` — updates the numbers, percentages, sliders and chart
 - `niceStep()` — axis step for the chart
 - `tip()` — the hover tooltip
-- `lang()` / `cs()` — language and currency symbol
+- `lang()` / `updateLanguagePicker()` / `flagSvg()` — translated UI and SVG flag selector
+- `cs()` — currency symbol
 
 ## Known limitations
 
 - Tested in Chromium only. Firefox and Safari have not been checked.
 - Date fields use the browser's own format, not `08-May-2026`.
-- English and Bulgarian only.
 - Spacing and colours were matched by eye to the screenshot, not measured pixel by pixel.
