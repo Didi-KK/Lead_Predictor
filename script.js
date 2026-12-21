@@ -4,6 +4,23 @@ bg:{Language:'Език',Cur:'Валута',Start:'Начало на кампан
 const NS='http://www.w3.org/2000/svg';
 let S=null;
 function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+function flagSvg(code){
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 24 16');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ if(code==='en'){
+  svg.appendChild(el('rect',{width:24,height:16,fill:'#fff'}));
+  for(let i=0;i<13;i+=2)svg.appendChild(el('rect',{y:i*16/13,width:24,height:16/13,fill:'#b22234'}));
+  svg.appendChild(el('rect',{width:10.4,height:16*7/13,fill:'#3c3b6e'}));
+  for(let row=0;row<9;row++){
+   const count=row%2===0?6:5,start=row%2===0?.8:1.67;
+   for(let col=0;col<count;col++)svg.appendChild(el('circle',{cx:start+col*1.75,cy:.48+row*.96,r:.29,fill:'#fff'}));
+  }
+ }else if(code==='bg'){
+  svg.appendChild(el('rect',{width:24,height:16,fill:'#fff'}));
+  svg.appendChild(el('rect',{y:16/3,width:24,height:16/3,fill:'#00966e'}));
+  svg.appendChild(el('rect',{y:32/3,width:24,height:16/3,fill:'#d62612'}));
+ }else throw new Error(`Unknown language flag: ${code}`);
+ return svg;
+}
 function niceStep(max){const s=[1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000];const t=max/(innerWidth<=600?4:7);return s.find(x=>x>=t)||s[s.length-1]}
 function calc(){
  const rev=Math.max(0,+$('rev').value||0),aov=Math.max(1,+$('aov').value||1);
@@ -59,11 +76,24 @@ function tip(e,m,P,Ld,C){
  tp.style.display='block';
  tp.style.left=Math.min(e.clientX-w.left+12,w.width-tp.offsetWidth-2)+'px';tp.style.top=Math.max(0,e.clientY-w.top-tp.offsetHeight-8)+'px';
 }
+function updateLanguagePicker(){
+ const value=$('lang').value;
+ const options=Array.from(document.querySelectorAll('.lang-option'));
+ const selected=options.find(option=>option.dataset.value===value);
+ if(!selected)throw new Error(`Unknown language: ${value}`);
+ options.forEach(option=>{
+  option.setAttribute('aria-checked',String(option===selected));
+  option.querySelector('.lang-flag').replaceChildren(flagSvg(option.dataset.value));
+ });
+ $('langFlag').replaceChildren(flagSvg(value));
+ $('langLabel').textContent=selected.querySelector('.lang-name').textContent;
+}
 function lang(){
  const t=L[$('lang').value];
  const map={tLang:'Language',tCur:'Cur',tStart:'Start',tEnd:'End',tRev:'Rev',tAov:'Aov',tPros:'Pros',tLeads:'Leads',tCust:'Cust',tLrr:'Lrr',tPrr:'Prr'};
  for(const k in map)$(k).textContent=t[map[k]];
  document.documentElement.lang=$('lang').value;
+ updateLanguagePicker();
  render();
 }
 function cs(){document.querySelectorAll('.cs').forEach(e=>e.textContent=$('cur').value)}
@@ -71,6 +101,41 @@ function cs(){document.querySelectorAll('.cs').forEach(e=>e.textContent=$('cur')
 ['rev','aov'].forEach(i=>{['change','blur'].forEach(ev=>$(i).addEventListener(ev,render));$(i).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()})});
 $('lang').addEventListener('change',lang);
 $('cur').addEventListener('change',cs);
+const langButton=$('langButton'),langOptions=$('langOptions');
+const langChoices=Array.from(document.querySelectorAll('.lang-option'));
+function setLangMenu(open,focusChoice){
+ langOptions.hidden=!open;
+ langButton.setAttribute('aria-expanded',String(open));
+ if(open&&focusChoice){
+  const choice=langChoices.find(option=>option.dataset.value===$('lang').value)||langChoices[0];
+  choice.focus();
+ }
+}
+langButton.addEventListener('click',()=>setLangMenu(langOptions.hidden,false));
+langButton.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();setLangMenu(true,true);
+ }
+});
+langChoices.forEach((choice,index)=>{
+ choice.addEventListener('click',()=>{
+  $('lang').value=choice.dataset.value;
+  $('lang').dispatchEvent(new Event('change',{bubbles:true}));
+  setLangMenu(false,false);langButton.focus();
+ });
+ choice.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+   e.preventDefault();setLangMenu(false,false);langButton.focus();
+  }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();
+   const next=(index+(e.key==='ArrowDown'?1:-1)+langChoices.length)%langChoices.length;
+   langChoices[next].focus();
+  }
+ });
+});
 lang();
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(render,100)});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.chartwrap'))$('tip').style.display='none'});
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.lang-picker'))setLangMenu(false,false);
+ if(!e.target.closest('.chartwrap'))$('tip').style.display='none';
+});
