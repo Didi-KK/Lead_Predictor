@@ -47,7 +47,7 @@ Los porcentajes de las tarjetas se calculan respecto al total de prospectos (125
 | Inicio de campaña, Fin de campaña | Inmediatamente |
 | Tasa de respuesta de clientes potenciales, Tasa de respuesta de prospectos (1–100%) | Inmediatamente al arrastrar |
 | Idioma (inglés, búlgaro, alemán, español, ruso) | Cambia las etiquetas mediante un selector visual con banderas SVG |
-| Moneda (USD, EUR, BGN, GBP) | Cambia el símbolo de los campos |
+| Moneda (USD, EUR, GBP, RUB) | Cambia el símbolo de los campos |
 
 La moneda solo se usa como símbolo en los campos; los importes no se convierten.
 
