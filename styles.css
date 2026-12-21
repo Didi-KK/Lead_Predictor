@@ -12,6 +12,17 @@ body{min-height:100vh;background:linear-gradient(160deg,#18202f,#1f293c 60%,#1a2
 .ctl{width:100%;height:40px;background:var(--field);border:1px solid var(--fline);border-radius:8px;color:var(--tx);font:inherit;padding:0 12px;display:flex;align-items:center;gap:8px}
 select.ctl{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%23c7cdd9' stroke-width='1.6'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;font-size:14.5px}
 select.ctl option{background:#232e42}
+.lang-picker{position:relative}
+.lang-button{justify-content:space-between;text-align:left;cursor:pointer}
+.lang-current{display:flex;align-items:center;gap:9px}
+.lang-flag{display:block;width:24px;height:16px;flex:0 0 24px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25);overflow:hidden}
+.lang-caret{width:7px;height:7px;border-right:1.5px solid #c7cdd9;border-bottom:1.5px solid #c7cdd9;transform:rotate(45deg);margin:0 3px 4px 8px}
+.lang-menu{position:absolute;z-index:5;top:calc(100% + 5px);left:0;right:0;padding:4px;background:var(--field);border:1px solid var(--fline);border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.lang-menu[hidden]{display:none}
+.lang-option{display:flex;align-items:center;gap:9px;width:100%;height:36px;padding:0 8px;border:0;border-radius:5px;background:transparent;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.lang-option:hover,.lang-option[aria-checked=true]{background:rgba(255,255,255,.09)}
+.lang-flag svg{display:block;width:100%;height:100%}
+.lang-option:focus-visible{outline:2px solid #8f9cb8;outline-offset:-2px}
 input.ctl{padding:0 12px}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.9);cursor:pointer}
 .cur{background:var(--field);border:1px solid var(--fline);border-radius:8px;height:38px;display:flex;align-items:center;padding:0 12px;gap:8px;color:var(--mut)}

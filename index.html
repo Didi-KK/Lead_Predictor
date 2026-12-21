@@ -13,8 +13,19 @@
 <div>
  <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#6d7789"/><path d="M6 8h20l-7.5 8.5V25l-5-2.5v-6z" fill="#1a2234"/></svg><span><span style="color:#6d7789">Lead</span><b>Predictor</b></span></div>
  <div class="side">
-  <div class="f"><label id="tLang" for="lang">Language</label>
-   <select class="ctl" id="lang"><option value="en">🇺🇸 English</option><option value="bg">🇧🇬 Български</option></select></div>
+  <div class="f"><label id="tLang" for="langButton">Language</label>
+   <input id="lang" type="hidden" value="en">
+   <div class="lang-picker">
+    <button class="ctl lang-button" id="langButton" type="button" aria-labelledby="tLang langLabel" aria-haspopup="menu" aria-expanded="false" aria-controls="langOptions">
+     <span class="lang-current"><span class="lang-flag" id="langFlag" aria-hidden="true"></span><span id="langLabel">English</span></span>
+     <span class="lang-caret" aria-hidden="true"></span>
+    </button>
+    <div class="lang-menu" id="langOptions" role="menu" aria-label="Language options" hidden>
+     <button class="lang-option" type="button" role="menuitemradio" data-value="en" aria-checked="true"><span class="lang-flag" aria-hidden="true"></span><span class="lang-name">English</span></button>
+     <button class="lang-option" type="button" role="menuitemradio" data-value="bg" aria-checked="false"><span class="lang-flag" aria-hidden="true"></span><span class="lang-name">Bulgarian</span></button>
+    </div>
+   </div>
+  </div>
   <div class="f"><label id="tCur" for="cur">Currency</label>
    <select class="ctl" id="cur"><option value="$">$ US Dollar</option><option value="€">€ Euro</option><option value="лв">лв Bulgarian Lev</option><option value="£">£ Pound Sterling</option></select></div>
   <div class="f"><label id="tStart" for="start">Campaign Start</label><input class="ctl" type="date" id="start" value="2026-05-08"></div>
