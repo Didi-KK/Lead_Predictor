@@ -1,6 +1,11 @@
 const $=id=>document.getElementById(id);
-const L={en:{Language:'Language',Cur:'Currency',Start:'Campaign Start',End:'Campaign End',Rev:'Total Revenue',Aov:'Avg. Order Value',Pros:'Prospects',Leads:'Leads',Cust:'Customers',Lrr:'Lead Response Rate',Prr:'Prospect Response Rate',months:'Months',people:'people',month:'Month'},
-bg:{Language:'Език',Cur:'Валута',Start:'Начало на кампанията',End:'Край на кампанията',Rev:'Общ оборот',Aov:'Ср. стойност на поръчка',Pros:'Контакти',Leads:'Потенциални клиенти',Cust:'Клиенти',Lrr:'Отговори от потенциални клиенти',Prr:'Отговори от контакти',months:'Месеци',people:'души',month:'Месец'}};
+const L={
+ en:{locale:'en-US',Language:'Language',Cur:'Currency',Start:'Campaign Start',End:'Campaign End',Rev:'Total Revenue',Aov:'Avg. Order Value',Pros:'Prospects',Leads:'Leads',Cust:'Customers',Lrr:'Lead Response Rate',Prr:'Prospect Response Rate',months:'Months',people:'people',month:'Month',chartLabel:'Monthly funnel chart',languageOptions:'Language options',languageNames:{en:'English',bg:'Bulgarian',de:'German',es:'Spanish',ru:'Russian'},currencyOptions:{'$':'$ US Dollar','€':'€ Euro','лв':'лв Bulgarian Lev','£':'£ Pound Sterling'}},
+ bg:{locale:'bg-BG',Language:'Език',Cur:'Валута',Start:'Начало на кампанията',End:'Край на кампанията',Rev:'Общ оборот',Aov:'Ср. стойност на поръчка',Pros:'Контакти',Leads:'Потенциални клиенти',Cust:'Клиенти',Lrr:'Отговори от потенциални клиенти',Prr:'Отговори от контакти',months:'Месеци',people:'души',month:'Месец',chartLabel:'Месечна диаграма на фунията',languageOptions:'Езици',languageNames:{en:'Английски',bg:'Български',de:'Немски',es:'Испански',ru:'Руски'},currencyOptions:{'$':'$ Щатски долар','€':'€ Евро','лв':'лв Български лев','£':'£ Британска лира'}},
+ de:{locale:'de-DE',Language:'Sprache',Cur:'Währung',Start:'Kampagnenstart',End:'Kampagnenende',Rev:'Gesamtumsatz',Aov:'Durchschnittlicher Bestellwert',Pros:'Interessenten',Leads:'Leads',Cust:'Kunden',Lrr:'Lead-Antwortrate',Prr:'Interessenten-Antwortrate',months:'Monate',people:'Personen',month:'Monat',chartLabel:'Monatlicher Funnel-Verlauf',languageOptions:'Sprachen',languageNames:{en:'Englisch',bg:'Bulgarisch',de:'Deutsch',es:'Spanisch',ru:'Russisch'},currencyOptions:{'$':'$ US-Dollar','€':'€ Euro','лв':'лв Bulgarischer Lew','£':'£ Britisches Pfund'}},
+ es:{locale:'es-ES',Language:'Idioma',Cur:'Moneda',Start:'Inicio de campaña',End:'Fin de campaña',Rev:'Ingresos totales',Aov:'Valor medio del pedido',Pros:'Prospectos',Leads:'Clientes potenciales',Cust:'Clientes',Lrr:'Tasa de respuesta de clientes potenciales',Prr:'Tasa de respuesta de prospectos',months:'Meses',people:'personas',month:'Mes',chartLabel:'Embudo mensual de ventas',languageOptions:'Idiomas',languageNames:{en:'Inglés',bg:'Búlgaro',de:'Alemán',es:'Español',ru:'Ruso'},currencyOptions:{'$':'$ Dólar estadounidense','€':'€ Euro','лв':'лв Lev búlgaro','£':'£ Libra esterlina'}},
+ ru:{locale:'ru-RU',Language:'Язык',Cur:'Валюта',Start:'Начало кампании',End:'Конец кампании',Rev:'Общая выручка',Aov:'Средняя стоимость заказа',Pros:'Потенциальные клиенты',Leads:'Лиды',Cust:'Клиенты',Lrr:'Уровень отклика лидов',Prr:'Уровень отклика потенциальных клиентов',months:'Месяцы',people:'чел.',month:'Месяц',chartLabel:'Ежемесячная воронка продаж',languageOptions:'Выбор языка',languageNames:{en:'Английский',bg:'Болгарский',de:'Немецкий',es:'Испанский',ru:'Русский'},currencyOptions:{'$':'$ Доллар США','€':'€ Евро','лв':'лв Болгарский лев','£':'£ Фунт стерлингов'}}
+};
 const NS='http://www.w3.org/2000/svg';
 let S=null;
 function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
@@ -18,6 +23,18 @@ function flagSvg(code){
   svg.appendChild(el('rect',{width:24,height:16,fill:'#fff'}));
   svg.appendChild(el('rect',{y:16/3,width:24,height:16/3,fill:'#00966e'}));
   svg.appendChild(el('rect',{y:32/3,width:24,height:16/3,fill:'#d62612'}));
+ }else if(code==='de'){
+  svg.appendChild(el('rect',{width:24,height:16/3,fill:'#000'}));
+  svg.appendChild(el('rect',{y:16/3,width:24,height:16/3,fill:'#dd0000'}));
+  svg.appendChild(el('rect',{y:32/3,width:24,height:16/3,fill:'#ffce00'}));
+ }else if(code==='es'){
+  svg.appendChild(el('rect',{width:24,height:4,fill:'#aa151b'}));
+  svg.appendChild(el('rect',{y:4,width:24,height:8,fill:'#f1bf00'}));
+  svg.appendChild(el('rect',{y:12,width:24,height:4,fill:'#aa151b'}));
+ }else if(code==='ru'){
+  svg.appendChild(el('rect',{width:24,height:16/3,fill:'#fff'}));
+  svg.appendChild(el('rect',{y:16/3,width:24,height:16/3,fill:'#0039a6'}));
+  svg.appendChild(el('rect',{y:32/3,width:24,height:16/3,fill:'#d52b1e'}));
  }else throw new Error(`Unknown language flag: ${code}`);
  return svg;
 }
@@ -35,10 +52,11 @@ function calc(){
 function render(){
  calc();
  const t=L[$('lang').value],{cust,leads,pros,months}=S;
+ const percentFormat=new Intl.NumberFormat(t.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
  $('lrr').style.setProperty('--p',($('lrr').value-1)/99*100+'%');
  $('prr').style.setProperty('--p',($('prr').value-1)/99*100+'%');
- $('vLrr').textContent=(+$('lrr').value).toFixed(2)+'%';
- $('vPrr').textContent=(+$('prr').value).toFixed(2)+'%';
+ $('vLrr').textContent=percentFormat.format(+$('lrr').value)+'%';
+ $('vPrr').textContent=percentFormat.format(+$('prr').value)+'%';
  $('nPros').textContent=pros;$('nLeads').textContent=leads;$('nCust').textContent=cust;
  const pc=x=>pros?Math.round(x*100/pros):0;
  $('pPros').textContent=pros?'100%':'0%';$('pLeads').textContent=pc(leads)+'%';$('pCust').textContent=pc(cust)+'%';
@@ -76,7 +94,7 @@ function tip(e,m,P,Ld,C){
  tp.style.display='block';
  tp.style.left=Math.min(e.clientX-w.left+12,w.width-tp.offsetWidth-2)+'px';tp.style.top=Math.max(0,e.clientY-w.top-tp.offsetHeight-8)+'px';
 }
-function updateLanguagePicker(){
+function updateLanguagePicker(t){
  const value=$('lang').value;
  const options=Array.from(document.querySelectorAll('.lang-option'));
  const selected=options.find(option=>option.dataset.value===value);
@@ -84,16 +102,25 @@ function updateLanguagePicker(){
  options.forEach(option=>{
   option.setAttribute('aria-checked',String(option===selected));
   option.querySelector('.lang-flag').replaceChildren(flagSvg(option.dataset.value));
+  option.querySelector('.lang-name').textContent=t.languageNames[option.dataset.value];
  });
  $('langFlag').replaceChildren(flagSvg(value));
  $('langLabel').textContent=selected.querySelector('.lang-name').textContent;
+ $('langOptions').setAttribute('aria-label',t.languageOptions);
 }
 function lang(){
  const t=L[$('lang').value];
+ if(!t)throw new Error(`Unknown language: ${$('lang').value}`);
  const map={tLang:'Language',tCur:'Cur',tStart:'Start',tEnd:'End',tRev:'Rev',tAov:'Aov',tPros:'Pros',tLeads:'Leads',tCust:'Cust',tLrr:'Lrr',tPrr:'Prr'};
  for(const k in map)$(k).textContent=t[map[k]];
+ $('cur').querySelectorAll('option').forEach(option=>{
+  const label=t.currencyOptions[option.value];
+  if(!label)throw new Error(`Missing ${$('lang').value} currency label for ${option.value}`);
+  option.textContent=label;
+ });
+ $('chart').setAttribute('aria-label',t.chartLabel);
  document.documentElement.lang=$('lang').value;
- updateLanguagePicker();
+ updateLanguagePicker(t);
  render();
 }
 function cs(){document.querySelectorAll('.cs').forEach(e=>e.textContent=$('cur').value)}
