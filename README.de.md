@@ -47,7 +47,7 @@ Die Prozentwerte auf den Karten beziehen sich auf die Interessenten (125 → 100
 | Kampagnenstart, Kampagnenende | Sofort |
 | Lead-Antwortrate, Interessenten-Antwortrate (1–100%) | Sofort beim Ziehen |
 | Sprache (Englisch, Bulgarisch, Deutsch, Spanisch, Russisch) | Übersetzt die Beschriftungen über einen visuellen SVG-Flaggenwähler |
-| Währung (USD, EUR, BGN, GBP) | Ändert das Symbol in den Eingabefeldern |
+| Währung (USD, EUR, BGN, GBP, RUB) | Ändert das Symbol in den Eingabefeldern |
 
 Die Währung ist nur ein Symbol in den Eingabefeldern; Beträge werden nicht umgerechnet.
 
