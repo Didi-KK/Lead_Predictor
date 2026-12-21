@@ -47,7 +47,7 @@ The percentages on the cards are relative to prospects (125 → 100%, 25 → 20%
 | Campaign Start, Campaign End | Immediately |
 | Lead Response Rate, Prospect Response Rate (1–100%) | Immediately while dragging |
 | Language (English, Bulgarian, German, Spanish, Russian) | Switches the labels using a visual SVG flag selector |
-| Currency (USD, EUR, BGN, GBP, RUB) | Changes the symbol in the fields |
+| Currency (USD, EUR, GBP, RUB) | Changes the symbol in the fields |
 
 Currency is only a symbol in the fields and does not convert amounts.
 
